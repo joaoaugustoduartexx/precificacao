@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precificação MEI - Confeitaria</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Sistema de Precificação</h1>
+
+        <div class="card">
+            <h2>Nova Receita</h2>
+            <input type="text" id="nomeProduto" placeholder="Nome do Produto (Ex: Bolo de Pote)">
+            
+            <div class="input-group">
+                <input type="text" id="insumo" placeholder="Ingrediente">
+                <input type="text" id="precoCompra" placeholder="Preço Pago (R$)" inputmode="numeric">
+                <input type="number" id="qtdComprada" placeholder="Qtd Total (g/ml)">
+                <input type="number" id="qtdUsada" placeholder="Qtd Usada">
+                <button onclick="adicionarIngrediente()">+</button>
+            </div>
+
+            <ul id="listaTemp"></ul>
+            
+            <div class="config-lucro">
+                <label>Custos Fixos (%): <input type="number" id="taxaFixa" value="10"></label>
+                <label>Lucro (%): <input type="number" id="margemLucro" placeholder="35"></label>
+            </div>
+            
+            <button class="btn-save" onclick="salvarReceitaCompleta()">Salvar Receita Final</button>
+        </div>
+
+        <div class="card">
+            <h2>Receitas Salvas</h2>
+            <div id="historicoReceitas"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+
+    <div id="modalConfirmacao" class="modal">
+    <div class="modal-content">
+        <p>Tem certeza que deseja excluir esta receita?</p>
+        <div class="modal-buttons">
+            <button class="btn-cancelar" onclick="fecharModal()">Não, manter</button>
+            <button class="btn-excluir" id="confirmarExclusaoBtn">Sim, excluir</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>
